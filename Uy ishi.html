@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uy ishi.</title>
     <style>
+        body{
+            background-color: azure;
+        }
     .card{
         width: 400px;
         height: 350px;
@@ -41,14 +44,45 @@
 <body>
 <div class="card"><h2>Name Collector</h2>
 <p>Type a name and press Add.</p>
-<input class="inp" type="text" placeholder="Enter a name"><br><br> 
-<button class="Tugma">Add Name</button>
-<button class="Tugma2">Clear all</button>
+<input id="inp" class="inp" type="text" placeholder="Enter a name"><br><br> 
+<button id="btn1" class="Tugma">Add Name</button>
+<button id="btn2" class="Tugma2">Clear all</button>
 <h5>Total names: 0</h5>
 </div>
  
-<script>
-    let
-</script>
+   <script>
+ 
+const input = document.getElementById('inp');
+const addBtn = document.getElementById('btn1'); 
+const clearBtn = document.getElementById('btn2'); 
+const totalDisplay = document.querySelector('h5');
+
+let namesCount = 0;
+
+
+addBtn.addEventListener('click', () => {
+    const nameValue = input.value.trim();
+
+    if (nameValue !== "") {
+        namesCount++;
+      
+        totalDisplay.textContent = `Total names: ${namesCount}`;
+        
+        
+        input.value = "";
+        
+      
+        console.log("Qo'shildi: " + nameValue);
+    } else {
+        alert("Iltimos, ism kiriting!");
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    namesCount = 0;
+    totalDisplay.textContent = "Total names: 0";
+    input.value = "";
+});
+   </script>
 </body>
 </html>
